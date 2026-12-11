@@ -17,23 +17,57 @@
   }
 
   let audioCtx = null;
+  function triggerClickSynth(ctx, freq) {
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.85, now);
+    master.connect(ctx.destination);
+
+    // Layer 1: Tactile mechanical body thock (pitch sweep)
+    const bodyOsc = ctx.createOscillator();
+    const bodyGain = ctx.createGain();
+    bodyOsc.type = 'triangle';
+    bodyOsc.frequency.setValueAtTime(freq * 1.35, now);
+    bodyOsc.frequency.exponentialRampToValueAtTime(Math.max(110, freq * 0.45), now + 0.042);
+    bodyGain.gain.setValueAtTime(0.001, now);
+    bodyGain.gain.linearRampToValueAtTime(0.45, now + 0.002);
+    bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+    bodyOsc.connect(bodyGain);
+    bodyGain.connect(master);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + 0.052);
+
+    // Layer 2: Crisp high-frequency switch snap transient
+    const snapOsc = ctx.createOscillator();
+    const snapFilter = ctx.createBiquadFilter();
+    const snapGain = ctx.createGain();
+    snapOsc.type = 'square';
+    snapOsc.frequency.setValueAtTime(freq * 3.0, now);
+    snapOsc.frequency.exponentialRampToValueAtTime(freq * 1.4, now + 0.018);
+    snapFilter.type = 'bandpass';
+    snapFilter.frequency.setValueAtTime(2200, now);
+    snapFilter.Q.setValueAtTime(1.2, now);
+    snapGain.gain.setValueAtTime(0.001, now);
+    snapGain.gain.linearRampToValueAtTime(0.28, now + 0.0015);
+    snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+    snapOsc.connect(snapFilter);
+    snapFilter.connect(snapGain);
+    snapGain.connect(master);
+    snapOsc.start(now);
+    snapOsc.stop(now + 0.025);
+  }
+
   function playClick(freq = 540) {
     if (!sfxEnabled) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.008);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.009);
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().then(() => triggerClickSynth(audioCtx, freq)).catch(() => {});
+      } else {
+        triggerClickSynth(audioCtx, freq);
+      }
     } catch (e) {
       // Ignore audio errors on restricted environments
     }
@@ -155,6 +189,9 @@
     { id: 'crypto-id-studio', title: 'Hash & IDs', icon: 'fa-solid fa-fingerprint', cat: 'Workbench 8' }
   ];
 
+  let syncDiffRailOnShow = null;
+  let stepDiffHunkGlobal = null;
+
   function switchWorkbench(targetId) {
     const tabBtns = document.querySelectorAll('.tab-btn');
     const sections = document.querySelectorAll('.tool-section');
@@ -166,6 +203,9 @@
     sections.forEach(sec => {
       sec.classList.toggle('active', sec.id === targetId);
     });
+    if (targetId === 'diff-checker' && typeof syncDiffRailOnShow === 'function') {
+      requestAnimationFrame(syncDiffRailOnShow);
+    }
     playClick(520);
   }
 
@@ -1112,7 +1152,118 @@
     const leftArea = document.getElementById('diff-left');
     const rightArea = document.getElementById('diff-right');
     const diffOutput = document.getElementById('diff-output');
+    const diffChangePos = document.getElementById('diff-change-pos');
+    const btnDiffPrev = document.getElementById('btn-diff-prev');
+    const btnDiffNext = document.getElementById('btn-diff-next');
+    const diffSideRail = document.getElementById('diff-side-rail');
+    const diffRailMarkers = document.getElementById('diff-rail-markers');
+    const diffRailThumb = document.getElementById('diff-rail-thumb');
     let diffMode = 'side'; // 'side' | 'unified'
+    let diffHunks = [];
+    let activeHunkIdx = -1;
+
+    function syncDiffRailThumb() {
+      if (!diffOutput || !diffSideRail || !diffRailThumb) return;
+      const scrollH = diffOutput.scrollHeight;
+      const clientH = diffOutput.clientHeight;
+      const railH = diffSideRail.clientHeight;
+      if (railH <= 0 || scrollH <= 0) return;
+
+      if (scrollH <= clientH + 1) {
+        diffRailThumb.style.top = '0px';
+        diffRailThumb.style.height = railH + 'px';
+        diffSideRail.setAttribute('aria-valuenow', '0');
+        return;
+      }
+
+      const thumbH = Math.max(22, Math.round((clientH / scrollH) * railH));
+      const maxScroll = scrollH - clientH;
+      const maxTop = Math.max(0, railH - thumbH);
+      const ratio = Math.min(1, Math.max(0, diffOutput.scrollTop / maxScroll));
+      diffRailThumb.style.height = thumbH + 'px';
+      diffRailThumb.style.top = Math.round(ratio * maxTop) + 'px';
+      diffSideRail.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+    }
+
+    function updateDiffNavUI() {
+      const total = diffHunks.length;
+      if (diffChangePos) {
+        if (total === 0) {
+          diffChangePos.textContent = '0 changes';
+        } else if (activeHunkIdx >= 0 && activeHunkIdx < total) {
+          diffChangePos.textContent = `Change ${activeHunkIdx + 1} / ${total}`;
+        } else {
+          diffChangePos.textContent = `${total} change${total === 1 ? '' : 's'}`;
+        }
+      }
+      if (btnDiffPrev) btnDiffPrev.disabled = total === 0;
+      if (btnDiffNext) btnDiffNext.disabled = total === 0;
+    }
+
+    function renderDiffRailMarkers(totalRows) {
+      if (!diffRailMarkers) return;
+      if (!totalRows || diffHunks.length === 0) {
+        diffRailMarkers.innerHTML = '';
+        return;
+      }
+      diffRailMarkers.innerHTML = diffHunks.map(h => {
+        const topPct = (h.startRowIdx / totalRows) * 100;
+        const heightPct = Math.max(2.5, ((h.endRowIdx - h.startRowIdx + 1) / totalRows) * 100);
+        const cls = h.type === 'add' ? 'is-add' : h.type === 'del' ? 'is-del' : 'is-mod';
+        const activeCls = h.index === activeHunkIdx ? ' is-active' : '';
+        return `<div class="diff-marker ${cls}${activeCls}" data-hunk="${h.index}" style="top:${topPct.toFixed(2)}%;height:${heightPct.toFixed(2)}%;" title="Change ${h.index + 1} (${h.type}) — click to jump"></div>`;
+      }).join('');
+    }
+
+    function goToHunk(idx, shouldPlaySound = true) {
+      const total = diffHunks.length;
+      if (total === 0) {
+        showToast('No changes to navigate');
+        return;
+      }
+      const wrapped = ((idx % total) + total) % total;
+      const prevIdx = activeHunkIdx;
+      activeHunkIdx = wrapped;
+
+      diffOutput.querySelectorAll('tr.is-active-hunk').forEach(r => r.classList.remove('is-active-hunk'));
+      const targetRows = diffOutput.querySelectorAll(`tr[data-hunk="${wrapped}"]`);
+      targetRows.forEach(r => r.classList.add('is-active-hunk'));
+
+      if (diffRailMarkers) {
+        diffRailMarkers.querySelectorAll('.diff-marker.is-active').forEach(m => m.classList.remove('is-active'));
+        const activeMarker = diffRailMarkers.querySelector(`.diff-marker[data-hunk="${wrapped}"]`);
+        if (activeMarker) activeMarker.classList.add('is-active');
+      }
+
+      if (targetRows.length > 0) {
+        const firstRow = targetRows[0];
+        const outRect = diffOutput.getBoundingClientRect();
+        const rowRect = firstRow.getBoundingClientRect();
+        const relTop = rowRect.top - outRect.top + diffOutput.scrollTop;
+        const targetTop = relTop - (diffOutput.clientHeight / 2) + (firstRow.offsetHeight / 2);
+        diffOutput.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+      }
+
+      updateDiffNavUI();
+      if (shouldPlaySound) {
+        playClick(prevIdx > wrapped && !(prevIdx === total - 1 && wrapped === 0) ? 480 : 640);
+      }
+    }
+
+    function stepDiffHunk(delta) {
+      if (diffHunks.length === 0) {
+        showToast('No changes to navigate');
+        return;
+      }
+      if (activeHunkIdx === -1) {
+        goToHunk(delta > 0 ? 0 : diffHunks.length - 1, true);
+      } else {
+        goToHunk(activeHunkIdx + delta, true);
+      }
+    }
+
+    syncDiffRailOnShow = syncDiffRailThumb;
+    stepDiffHunkGlobal = stepDiffHunk;
 
     function computeLineDiff(aLines, bLines) {
       const m = aLines.length;
@@ -1181,11 +1332,17 @@
     function renderDiff() {
       const aLines = leftArea.value.split(/\r?\n/);
       const bLines = rightArea.value.split(/\r?\n/);
+      diffHunks = [];
+      activeHunkIdx = -1;
+
       if (!leftArea.value && !rightArea.value) {
         diffOutput.innerHTML = '<div style="padding: 16px; color: var(--ink-subtle);">Paste original and modified text or JSON above to see visual diff.</div>';
         setStatus('diff-added-count', '+0 added', 'success');
         setStatus('diff-removed-count', '-0 removed', 'error');
         setStatus('diff-unchanged-count', '0 unchanged');
+        renderDiffRailMarkers(0);
+        updateDiffNavUI();
+        requestAnimationFrame(syncDiffRailThumb);
         return;
       }
 
@@ -1203,25 +1360,63 @@
       setStatus('diff-removed-count', `-${removed} removed`, 'error');
       setStatus('diff-unchanged-count', `${unchanged} unchanged`);
 
+      let totalRows = 0;
+
       if (diffMode === 'unified') {
-        const rows = ops.map(o => {
-          const cls = o.type === 'add' ? 'diff-row-add' : o.type === 'del' ? 'diff-row-del' : '';
-          const sign = o.type === 'add' ? '+' : o.type === 'del' ? '-' : ' ';
-          return `<tr class="${cls}">
-            <td class="diff-ln">${o.lineA ?? ''}</td>
-            <td class="diff-ln">${o.lineB ?? ''}</td>
-            <td class="diff-sign">${sign}</td>
-            <td>${escapeHtml(o.text)}</td>
-          </tr>`;
-        }).join('');
-        diffOutput.innerHTML = `<table class="diff-table"><tbody>${rows}</tbody></table>`;
+        const rows = [];
+        let idx = 0;
+        while (idx < ops.length) {
+          const o = ops[idx];
+          if (o.type === 'eq') {
+            rows.push(`<tr>
+              <td class="diff-ln">${o.lineA ?? ''}</td>
+              <td class="diff-ln">${o.lineB ?? ''}</td>
+              <td class="diff-sign"> </td>
+              <td>${escapeHtml(o.text)}</td>
+            </tr>`);
+            idx++;
+          } else {
+            const hunkIdx = diffHunks.length;
+            const startRowIdx = rows.length;
+            let hasAdd = false;
+            let hasDel = false;
+            while (idx < ops.length && ops[idx].type !== 'eq') {
+              const cur = ops[idx];
+              if (cur.type === 'add') hasAdd = true;
+              else hasDel = true;
+              const cls = cur.type === 'add' ? 'diff-row-add' : 'diff-row-del';
+              const sign = cur.type === 'add' ? '+' : '-';
+              rows.push(`<tr class="${cls}" data-hunk="${hunkIdx}">
+                <td class="diff-ln">${cur.lineA ?? ''}</td>
+                <td class="diff-ln">${cur.lineB ?? ''}</td>
+                <td class="diff-sign">${sign}</td>
+                <td>${escapeHtml(cur.text)}</td>
+              </tr>`);
+              idx++;
+            }
+            diffHunks.push({
+              index: hunkIdx,
+              startRowIdx,
+              endRowIdx: rows.length - 1,
+              type: hasAdd && hasDel ? 'mod' : hasAdd ? 'add' : 'del'
+            });
+          }
+        }
+        totalRows = rows.length;
+        diffOutput.innerHTML = `<table class="diff-table"><tbody>${rows.join('')}</tbody></table>`;
       } else {
-        // Pair adjacent dels and adds for clean side-by-side layout
-        const paired = [];
+        // Pair adjacent dels and adds for clean side-by-side layout with hunk indexing
+        const rows = [];
         let idx = 0;
         while (idx < ops.length) {
           if (ops[idx].type === 'eq') {
-            paired.push({ left: ops[idx], right: ops[idx] });
+            const eq = ops[idx];
+            rows.push(`<tr>
+              <td class="diff-ln">${eq.lineA}</td>
+              <td style="width: 50%; border-right: 1px solid var(--border);">${escapeHtml(eq.text)}</td>
+              <td class="diff-ln">${eq.lineB}</td>
+              <td style="width: 50%;">${escapeHtml(eq.text)}</td>
+            </tr>`);
             idx++;
           } else {
             const dels = [];
@@ -1231,29 +1426,45 @@
               else adds.push(ops[idx]);
               idx++;
             }
+            const hunkIdx = diffHunks.length;
+            const startRowIdx = rows.length;
+            const hunkType = dels.length > 0 && adds.length > 0 ? 'mod' : adds.length > 0 ? 'add' : 'del';
             const max = Math.max(dels.length, adds.length);
             for (let k = 0; k < max; k++) {
-              paired.push({ left: dels[k] || null, right: adds[k] || null });
+              const left = dels[k] || null;
+              const right = adds[k] || null;
+              const lCls = left && left.type === 'del' ? 'diff-row-del' : '';
+              const rCls = right && right.type === 'add' ? 'diff-row-add' : '';
+              const lLn = left ? left.lineA : '';
+              const rLn = right ? right.lineB : '';
+              const lTxt = left ? escapeHtml(left.text) : '';
+              const rTxt = right ? escapeHtml(right.text) : '';
+              rows.push(`<tr data-hunk="${hunkIdx}">
+                <td class="diff-ln">${lLn}</td>
+                <td class="${lCls}" style="width: 50%; border-right: 1px solid var(--border);">${lTxt}</td>
+                <td class="diff-ln">${rLn}</td>
+                <td class="${rCls}" style="width: 50%;">${rTxt}</td>
+              </tr>`);
             }
+            diffHunks.push({
+              index: hunkIdx,
+              startRowIdx,
+              endRowIdx: rows.length - 1,
+              type: hunkType
+            });
           }
         }
-
-        const rows = paired.map(pair => {
-          const lCls = pair.left && pair.left.type === 'del' ? 'diff-row-del' : '';
-          const rCls = pair.right && pair.right.type === 'add' ? 'diff-row-add' : '';
-          const lLn = pair.left ? pair.left.lineA : '';
-          const rLn = pair.right ? pair.right.lineB : '';
-          const lTxt = pair.left ? escapeHtml(pair.left.text) : '';
-          const rTxt = pair.right ? escapeHtml(pair.right.text) : '';
-          return `<tr>
-            <td class="diff-ln">${lLn}</td>
-            <td class="${lCls}" style="width: 50%; border-right: 1px solid var(--border);">${lTxt}</td>
-            <td class="diff-ln">${rLn}</td>
-            <td class="${rCls}" style="width: 50%;">${rTxt}</td>
-          </tr>`;
-        }).join('');
-        diffOutput.innerHTML = `<table class="diff-table"><tbody>${rows}</tbody></table>`;
+        totalRows = rows.length;
+        diffOutput.innerHTML = `<table class="diff-table"><tbody>${rows.join('')}</tbody></table>`;
       }
+
+      if (diffHunks.length > 0) activeHunkIdx = 0;
+      renderDiffRailMarkers(totalRows);
+      if (activeHunkIdx === 0) {
+        diffOutput.querySelectorAll('tr[data-hunk="0"]').forEach(r => r.classList.add('is-active-hunk'));
+      }
+      updateDiffNavUI();
+      requestAnimationFrame(syncDiffRailThumb);
     }
 
     document.getElementById('btn-diff-format-json').addEventListener('click', () => {
@@ -1293,17 +1504,30 @@
 
     document.getElementById('btn-diff-sample').addEventListener('click', () => {
       leftArea.value = JSON.stringify({
-        service: 'payments',
+        service: 'payments-gateway',
+        version: '2.4.0',
+        region: 'us-east-1',
         retries: 3,
         timeoutMs: 2500,
-        features: ['cards', 'upi']
+        circuitBreaker: { enabled: false, threshold: 5 },
+        logging: { level: 'info', format: 'text', redactPII: true },
+        cache: { driver: 'memory', ttlSeconds: 300, maxEntries: 5000 },
+        rateLimit: { enabled: false, requestsPerMin: 600 },
+        features: ['cards', 'upi', 'webhooks'],
+        telemetry: { metrics: false, tracingSampleRate: 0.1 }
       }, null, 2);
       rightArea.value = JSON.stringify({
-        service: 'payments',
+        service: 'payments-gateway',
+        version: '2.5.1',
+        region: 'us-east-1',
         retries: 5,
         timeoutMs: 2500,
-        circuitBreaker: true,
-        features: ['cards', 'upi', 'sepa']
+        circuitBreaker: { enabled: true, threshold: 3, cooldownMs: 15000 },
+        logging: { level: 'warn', format: 'json', redactPII: true },
+        cache: { driver: 'memory', ttlSeconds: 300, maxEntries: 10000 },
+        rateLimit: { enabled: true, requestsPerMin: 1200 },
+        features: ['cards', 'upi', 'sepa', 'webhooks'],
+        telemetry: { metrics: true, tracingSampleRate: 0.25 }
       }, null, 2);
       renderDiff();
       playClick();
@@ -1315,6 +1539,50 @@
       renderDiff();
       playClick(420);
     });
+
+    if (btnDiffPrev) btnDiffPrev.addEventListener('click', () => stepDiffHunk(-1));
+    if (btnDiffNext) btnDiffNext.addEventListener('click', () => stepDiffHunk(1));
+
+    if (diffOutput) diffOutput.addEventListener('scroll', syncDiffRailThumb);
+    window.addEventListener('resize', syncDiffRailThumb);
+
+    if (diffSideRail) {
+      let isScrubbing = false;
+      function scrubRail(clientY) {
+        const rect = diffSideRail.getBoundingClientRect();
+        if (rect.height <= 0) return;
+        const ratio = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+        const maxScroll = Math.max(0, diffOutput.scrollHeight - diffOutput.clientHeight);
+        diffOutput.scrollTop = ratio * maxScroll;
+        syncDiffRailThumb();
+      }
+      diffSideRail.addEventListener('pointerdown', (e) => {
+        const marker = e.target.closest('.diff-marker');
+        if (marker) {
+          e.stopPropagation();
+          goToHunk(Number(marker.dataset.hunk), true);
+          return;
+        }
+        isScrubbing = true;
+        if (diffSideRail.setPointerCapture) diffSideRail.setPointerCapture(e.pointerId);
+        scrubRail(e.clientY);
+      });
+      diffSideRail.addEventListener('pointermove', (e) => {
+        if (isScrubbing) scrubRail(e.clientY);
+      });
+      const stopScrub = () => { isScrubbing = false; };
+      diffSideRail.addEventListener('pointerup', stopScrub);
+      diffSideRail.addEventListener('pointercancel', stopScrub);
+      diffSideRail.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          stepDiffHunk(1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          stepDiffHunk(-1);
+        }
+      });
+    }
 
     const btnSide = document.getElementById('btn-diff-side');
     const btnUni = document.getElementById('btn-diff-unified');
@@ -2383,7 +2651,36 @@
         return;
       }
 
+      const diffPanel = document.getElementById('diff-checker');
+      const isDiffActive = diffPanel && diffPanel.classList.contains('active');
+      if (isDiffActive && typeof stepDiffHunkGlobal === 'function') {
+        if ((e.altKey && e.key === 'ArrowDown') || (e.key === 'F7' && !e.shiftKey)) {
+          e.preventDefault();
+          stepDiffHunkGlobal(1);
+          return;
+        }
+        if ((e.altKey && e.key === 'ArrowUp') || (e.key === 'F7' && e.shiftKey)) {
+          e.preventDefault();
+          stepDiffHunkGlobal(-1);
+          return;
+        }
+      }
+
       if (isTypingInInput(e.target)) return;
+
+      if (isDiffActive && typeof stepDiffHunkGlobal === 'function' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const lk = e.key.toLowerCase();
+        if (lk === 'n' || lk === 'j') {
+          e.preventDefault();
+          stepDiffHunkGlobal(1);
+          return;
+        }
+        if (lk === 'p' || lk === 'k') {
+          e.preventDefault();
+          stepDiffHunkGlobal(-1);
+          return;
+        }
+      }
 
       if (e.key === '?') {
         e.preventDefault();
@@ -2410,7 +2707,10 @@
       sfxEnabled = !sfxEnabled;
       try { localStorage.setItem('corelume-sfx', String(sfxEnabled)); } catch (e) {}
       updateSfxButton();
-      if (sfxEnabled) playClick(620);
+      if (sfxEnabled) {
+        playClick(600);
+        setTimeout(() => playClick(840), 55);
+      }
       showToast(sfxEnabled ? 'Tactile SFX enabled' : 'Tactile SFX muted');
     });
 

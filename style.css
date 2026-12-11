@@ -982,14 +982,110 @@ mark.rx-match.alt {
 /* ==========================================================================
    4. DIFF CHECKER
    ========================================================================== */
+.diff-nav-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diff-viewport-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px;
+  gap: 6px;
+  align-items: stretch;
+}
+
 .diff-output-box {
   background: var(--surface-inset);
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: auto;
-  max-height: 440px;
+  height: 420px;
+  min-width: 0;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8rem;
+}
+
+.diff-side-rail {
+  position: relative;
+  height: 420px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.diff-side-rail:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.diff-rail-markers {
+  position: absolute;
+  inset: 4px 3px;
+  pointer-events: none;
+}
+
+.diff-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  min-height: 6px;
+  border-radius: 2px;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0.88;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.diff-marker:hover {
+  opacity: 1;
+  transform: scaleX(1.12);
+}
+
+.diff-marker.is-add {
+  background: var(--good);
+}
+
+.diff-marker.is-del {
+  background: var(--bad);
+}
+
+.diff-marker.is-mod {
+  background: var(--accent-text);
+}
+
+.diff-marker.is-active {
+  opacity: 1;
+  transform: scaleX(1.18);
+  box-shadow: 0 0 0 1.5px var(--ink);
+  z-index: 3;
+}
+
+.diff-rail-thumb {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 0;
+  min-height: 22px;
+  border-radius: 5px;
+  background: rgba(128, 128, 128, 0.24);
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+  z-index: 2;
+  transition: top 0.06s linear;
+}
+
+.diff-table tr.is-active-hunk td {
+  box-shadow: inset 0 1px 0 var(--accent-text), inset 0 -1px 0 var(--accent-text);
+}
+
+.diff-table tr.is-active-hunk td:first-child {
+  box-shadow: inset 4px 0 0 var(--accent-text), inset 0 1px 0 var(--accent-text), inset 0 -1px 0 var(--accent-text);
 }
 
 .diff-table {
@@ -1599,12 +1695,14 @@ details.faq-item p {
    ========================================================================== */
 @media (max-width: 980px) {
   .ide-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .workbench-rail {
     position: static;
     padding: 8px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .rail-heading {
@@ -1614,6 +1712,7 @@ details.faq-item p {
   .rail-nav {
     flex-direction: row;
     overflow-x: auto;
+    max-width: 100%;
     scrollbar-width: none;
   }
 
@@ -1623,6 +1722,7 @@ details.faq-item p {
 
   .tab-btn {
     width: auto;
+    flex-shrink: 0;
     white-space: nowrap;
   }
 
@@ -1630,22 +1730,56 @@ details.faq-item p {
     display: none;
   }
 
+  .client-pill {
+    display: none;
+  }
+
+  .workbench-stage,
+  .tool-section,
+  .panel,
+  .diff-viewport-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .jwt-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .spec-upper-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
+  .topbar-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .studio-controls {
+    gap: 6px;
+  }
+
+  .cmd-trigger-pill span,
+  #btn-sfx-toggle span {
+    display: none;
+  }
+
+  .icon-chip {
+    padding: 0 9px;
+  }
+
+  .brand-serial {
+    font-size: 0.72rem;
+  }
+
   .suite-nav {
     display: none;
   }
 
   .split-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cron-fields-grid {
@@ -1653,11 +1787,11 @@ details.faq-item p {
   }
 
   .param-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hash-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }
 }

@@ -528,6 +528,12 @@
                         <button id="btn-diff-swap" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-right-left"></i> Swap</button>
                         <button id="btn-diff-sample" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-flask"></i> Sample</button>
                         <button id="btn-diff-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
+                        <div class="diff-nav-group">
+                            <span id="diff-change-pos" class="status-badge">0 changes</span>
+                            <button id="btn-diff-prev" class="btn-tactile btn-sm" type="button" title="Previous Change (Alt+↑ / Shift+F7 / P)"><i class="fa-solid fa-chevron-up"></i> Prev</button>
+                            <button id="btn-diff-next" class="btn-tactile btn-sm" type="button" title="Next Change (Alt+↓ / F7 / N)">Next <i class="fa-solid fa-chevron-down"></i></button>
+                            <span class="status-badge" title="Keyboard shortcuts to jump between changes">Alt+↑/↓ · N/P</span>
+                        </div>
                         <div class="subtab-strip" style="margin-left: auto;">
                             <button id="btn-diff-side" class="subtab-btn active" type="button">Side-by-Side</button>
                             <button id="btn-diff-unified" class="subtab-btn" type="button">Unified</button>
@@ -545,7 +551,13 @@
                         </div>
                     </div>
 
-                    <div id="diff-output" class="diff-output-box"></div>
+                    <div class="diff-viewport-wrap">
+                        <div id="diff-output" class="diff-output-box"></div>
+                        <div id="diff-side-rail" class="diff-side-rail" role="slider" tabindex="0" aria-label="Diff change overview slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Click or drag to scroll; click colored ticks to jump to changes">
+                            <div id="diff-rail-markers" class="diff-rail-markers"></div>
+                            <div id="diff-rail-thumb" class="diff-rail-thumb"></div>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- 5. CRON EXPRESSION LAB -->
@@ -1003,6 +1015,7 @@
                 <button id="shortcuts-modal-close" class="btn-tactile btn-sm" type="button" aria-label="Close shortcuts">&times;</button>
             </div>
             <div class="shortcut-row"><span>Open Command Palette</span><span class="kbd-cap">Ctrl+K / Cmd+K</span></div>
+            <div class="shortcut-row"><span>Next / Previous Diff Change</span><span class="kbd-cap">Alt+↓ / Alt+↑ · F7 · N/P</span></div>
             <div class="shortcut-row"><span>Switch Workbenches 1–8</span><span class="kbd-cap">1 – 8</span></div>
             <div class="shortcut-row"><span>Toggle Paper Light / Studio Dark</span><span class="kbd-cap">T</span></div>
             <div class="shortcut-row"><span>Open Keyboard Shortcuts</span><span class="kbd-cap">?</span></div>
