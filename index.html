@@ -4,7 +4,7 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON Formatter, Validator & Base64 Converter — Web Dev Tools</title>
+    <title>JSON Formatter, Validator &amp; Base64 Converter — Web Dev Tools</title>
     <meta name="description" content="Format, validate, and minify JSON payloads, and encode/decode Base64 strings securely in your browser. 100% client-side and privacy-friendly developer tools.">
     <meta name="keywords" content="json formatter and validator online, client side base64 encoder decoder, offline developer tools browser, json minify unminify tool">
     <link rel="canonical" href="https://dev-tools.corelumetech.in/">
@@ -12,16 +12,39 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dev-tools.corelumetech.in/">
-    <meta property="og:title" content="Free Developer Utilities | JSON Formatter & Base64 Converter">
+    <meta property="og:title" content="Free Developer Utilities | JSON Formatter &amp; Base64 Converter">
     <meta property="og:description" content="Free online developer tools to format, validate, and minify JSON payloads, plus encode and decode Base64 strings instantly. Works entirely offline.">
     <meta property="og:image" content="https://dev-tools.corelumetech.in/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://dev-tools.corelumetech.in/">
-    <meta property="twitter:title" content="Free Developer Utilities | JSON Formatter & Base64 Converter">
+    <meta property="twitter:title" content="Free Developer Utilities | JSON Formatter &amp; Base64 Converter">
     <meta property="twitter:description" content="Free online developer tools to format, validate, and minify JSON payloads, plus encode and decode Base64 strings instantly. Works entirely offline.">
     <meta property="twitter:image" content="https://dev-tools.corelumetech.in/og-image.jpg">
+
+    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+
+    <!-- Theme FOUC Prevention -->
+    <script>
+      (function(){
+        try {
+          var t = localStorage.getItem('corelume-theme') || 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+      })();
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CryptoJS (works offline & on file://) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://quge5.com/88/tag.min.js" data-zone="266632" async data-cfasync="false"></script>
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -31,7 +54,7 @@
     {
       "@type": "WebApplication",
       "@id": "https://dev-tools.corelumetech.in/#webapp",
-      "name": "Web Dev Tools",
+      "name": "Web Dev Tools — Corelume Studio",
       "url": "https://dev-tools.corelumetech.in/",
       "description": "Format, validate, and minify JSON payloads, and encode/decode Base64 strings securely in your browser. 100% client-side and privacy-friendly developer tools.",
       "applicationCategory": "DeveloperApplication",
@@ -43,12 +66,15 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "JSON Formatter, Validator, and Minifier with error detection",
-        "Client-side Base64 string encoder and decoder",
-        "URL component encoder and decoder (RFC 3986)",
-        "UUID v4 random identifier generator with batch creation",
-        "Cryptographic hash generator (MD5 & SHA-256)",
-        "Automated JSON-to-TypeScript interface code generation"
+        "JSON Studio: Format, minify with byte-savings stats, sort keys, interactive JSONPath tree viewer, JSON-to-TypeScript interfaces, and YAML/CSV export",
+        "JWT Debugger: Decode Header, Payload, and Signature with live expiration countdown and HS256/HS384/HS512 verification",
+        "Interactive Regex Lab: Live match highlighting, capture group breakdown, live replace preview, and preset patterns",
+        "Visual Text & JSON Diff Checker: Side-by-side and unified LCS diff with pre-diff JSON formatting",
+        "Cron Expression Lab: Human-readable parser and next 5 exact run timestamps",
+        "Epoch & Timestamp Converter: Live ticking Unix seconds/ms clock and bidirectional ISO/UTC/Local/Relative conversion",
+        "Base64 & URL Codec: Reactive UTF-8 encode/decode, URL query parameter inspector, and File-to-Base64 Data URI dropzone",
+        "Crypto Hash, HMAC & ID Studio: Simultaneous MD5/SHA-1/SHA-256/SHA-512, HMAC, local file checksums, and batch UUID v4/v7, ULID, NanoID generator",
+        "Ctrl+K Command Palette and Smart Auto-Detect quick input bar"
       ],
       "author": {
         "@type": "Organization",
@@ -101,34 +127,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is it safe to paste confidential JSON payloads or API keys into Dev Tools?",
+          "name": "Is it safe to paste confidential JSON payloads, JWT tokens, or API keys into Dev Tools?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, 100% safe. Dev Tools runs completely client-side in your browser. Unlike traditional developer utility sites that send payloads to remote servers for formatting, our code never makes outbound network requests with your data."
+            "text": "Yes, 100% safe. Dev Tools executes completely client-side inside your browser's JavaScript runtime. Your JSON, JWTs, secrets, and files never leave your device or touch any external server."
           }
         },
         {
           "@type": "Question",
-          "name": "How does the JSON to TypeScript converter work?",
+          "name": "What can JSON Studio export and inspect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Our converter recursively parses your JSON object, maps primitives (string, number, boolean) to TypeScript types, inspects array elements, and generates cleanly indented TypeScript interfaces ready to paste into your codebase."
+            "text": "JSON Studio formats (2 or 4 spaces), minifies with live byte savings, sorts keys alphabetically, renders an interactive collapsible tree where clicking any node copies its JSONPath, generates strongly-typed TypeScript interfaces, and exports to YAML or CSV."
           }
         },
         {
           "@type": "Question",
-          "name": "Which cryptographic hash algorithms are supported?",
+          "name": "How does the JWT Debugger handle expiration and secrets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dev Tools generates cryptographic MD5 and SHA-256 hashes instantly using client-side algorithms, perfect for verifying checksums and generating hash keys."
+            "text": "The JWT Debugger decodes Header and Payload claims locally, converts iat, exp, and nbf timestamps into human-readable dates with a live countdown badge, and supports client-side HMAC signature verification without transmitting your token."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I generate multiple UUIDs at once?",
+          "name": "Which hashes and ID formats are supported in Crypto & ID Studio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The UUID generator allows you to generate single or batch RFC 4122-compliant version 4 UUIDs instantly with a single click."
+            "text": "You can compute MD5, SHA-1, SHA-256, and SHA-512 hashes (plus HMAC and local file checksums) simultaneously, verify digests against expected values, and batch-generate 1 to 100 UUID v4, time-ordered UUID v7, ULID, or NanoID identifiers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the Smart Auto-Detect bar do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste any JWT, JSON payload, URL with query parameters, 5-field Cron expression, or Unix timestamp into the Smart Quick Input Bar to detect its format automatically and open it in the matching workbench in one click."
           }
         }
       ]
@@ -136,490 +170,891 @@
   ]
 }
     </script>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="266632" async data-cfasync="false"></script>
-    <link rel="icon" href="favicon.jpg" type="image/jpeg">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <h1 class="logo">
-                <i class="fa-solid fa-code"></i> JSON Formatter, Validator & Base64 Converter
-            </h1>
-            
-            <nav class="nav-tabs">
-                <button class="tab-btn active" data-target="json-tool"><i class="fa-solid fa-brackets-curly"></i> { } JSON Tools</button>
-                <button class="tab-btn" data-target="base64-tool"><i class="fa-solid fa-file-code"></i> Base64</button>
-                <button class="tab-btn" data-target="url-tool"><i class="fa-solid fa-link"></i> URL Encode</button>
-                <button class="tab-btn" data-target="uuid-tool"><i class="fa-solid fa-fingerprint"></i> UUID Gen</button>
-                <button class="tab-btn" data-target="hash-tool"><i class="fa-solid fa-hashtag"></i> Hash Gen</button>
-                <button class="tab-btn" data-target="json-ts-tool"><i class="fa-brands fa-js"></i> JSON to TS</button>
+
+    <!-- Top Studio Bar -->
+    <header class="studio-topbar">
+        <div class="topbar-inner">
+            <div class="brand-lockup">
+                <span class="brand-badge" aria-hidden="true"><i class="fa-solid fa-terminal"></i></span>
+                <span class="brand-serial">CORELUME // 03</span>
+                <span class="led-dot" title="Client-side runtime active"></span>
+                <span class="client-pill">CLIENT-SIDE</span>
+            </div>
+
+            <nav class="suite-nav" aria-label="Corelume Tools Suite">
+                <a class="suite-link" href="https://calculator.corelumetech.in/">Calculator</a>
+                <a class="suite-link" href="https://color-generator.corelumetech.in/">Color</a>
+                <a class="suite-link active" href="https://dev-tools.corelumetech.in/">Dev</a>
+                <a class="suite-link" href="https://password-generator.corelumetech.in/">Password</a>
+                <a class="suite-link" href="https://qr-generator.corelumetech.in/">QR</a>
+                <a class="suite-link" href="https://text-tools.corelumetech.in/">Text</a>
             </nav>
-            
 
-        </aside>
-
-        <!-- Main Content -->
-        <main class="main-content">
-
-
-            <div class="content-wrapper">
-                <!-- JSON Tool Section -->
-                <section id="json-tool" class="tool-section active">
-                    <header class="section-header">
-                        <h2>JSON Formatter & Validator</h2>
-                        <div class="status-indicator" id="json-status">Ready</div>
-                    </header>
-                    
-                    <div class="split-pane">
-                        <div class="pane">
-                            <div class="pane-header">Input JSON</div>
-                            <textarea id="json-input" placeholder="Paste your JSON here..."></textarea>
-                        </div>
-                        <div class="pane-actions">
-                            <button class="btn btn-primary" id="btn-format">Format</button>
-                            <button class="btn btn-secondary" id="btn-minify">Minify</button>
-                            <button class="btn btn-danger" id="btn-clear-json"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                        <div class="pane">
-                            <div class="pane-header">
-                                Output
-                                <button class="btn-icon" id="btn-copy-json" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                            <textarea id="json-output" readonly placeholder="Result will appear here..."></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Base64 Tool Section -->
-                <section id="base64-tool" class="tool-section">
-                    <header class="section-header">
-                        <h2>Base64 Encoder & Decoder</h2>
-                        <div class="status-indicator" id="base64-status">Ready</div>
-                    </header>
-                    
-                    <div class="split-pane">
-                        <div class="pane">
-                            <div class="pane-header">Input Text / Base64</div>
-                            <textarea id="base64-input" placeholder="Type or paste text/base64 here..."></textarea>
-                        </div>
-                        <div class="pane-actions">
-                            <button class="btn btn-primary" id="btn-encode">Encode to Base64</button>
-                            <button class="btn btn-secondary" id="btn-decode">Decode from Base64</button>
-                            <button class="btn btn-danger" id="btn-clear-b64"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                        <div class="pane">
-                            <div class="pane-header">
-                                Output
-                                <button class="btn-icon" id="btn-copy-b64" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                            <textarea id="base64-output" readonly placeholder="Result will appear here..."></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- URL Tool Section -->
-                <section id="url-tool" class="tool-section">
-                    <header class="section-header">
-                        <h2>URL Encoder & Decoder</h2>
-                        <div class="status-indicator" id="url-status">Ready</div>
-                    </header>
-                    
-                    <div class="split-pane">
-                        <div class="pane">
-                            <div class="pane-header">Input Text / URL</div>
-                            <textarea id="url-input" placeholder="Type or paste text/url here..."></textarea>
-                        </div>
-                        <div class="pane-actions">
-                            <button class="btn btn-primary" id="btn-url-encode">Encode URL</button>
-                            <button class="btn btn-secondary" id="btn-url-decode">Decode URL</button>
-                            <button class="btn btn-danger" id="btn-clear-url"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                        <div class="pane">
-                            <div class="pane-header">
-                                Output
-                                <button class="btn-icon" id="btn-copy-url" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                            <textarea id="url-output" readonly placeholder="Result will appear here..."></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- UUID Tool Section -->
-                <section id="uuid-tool" class="tool-section">
-                    <header class="section-header">
-                        <h2>UUID v4 Generator</h2>
-                        <div class="status-indicator" id="uuid-status">Ready</div>
-                    </header>
-                    
-                    <div class="card" style="margin-top: 0; margin-bottom: 15px; display: flex; gap: 15px; align-items: center;">
-                        <label for="uuid-count">Number of UUIDs:</label>
-                        <input type="number" id="uuid-count" min="1" max="100" value="1" style="background: transparent; border: 1px solid var(--border-color); color: white; padding: 5px 10px; border-radius: 6px; font-family: var(--code-font); width: 80px;">
-                        <button class="btn btn-primary" id="btn-gen-uuid">Generate</button>
-                        <button class="btn btn-danger" id="btn-clear-uuid"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-
-                    <div class="pane" style="flex: 1;">
-                        <div class="pane-header">
-                            Output
-                            <button class="btn-icon" id="btn-copy-uuid" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
-                        </div>
-                        <textarea id="uuid-output" readonly placeholder="Result will appear here..."></textarea>
-                    </div>
-                </section>
-
-                <!-- Hash Tool Section -->
-                <section id="hash-tool" class="tool-section">
-                    <header class="section-header">
-                        <h2>Hash Generator</h2>
-                        <div class="status-indicator" id="hash-status">Ready</div>
-                    </header>
-                    
-                    <div class="split-pane">
-                        <div class="pane">
-                            <div class="pane-header">Input Text</div>
-                            <textarea id="hash-input" placeholder="Type or paste text here..."></textarea>
-                        </div>
-                        <div class="pane-actions">
-                            <button class="btn btn-primary" id="btn-hash-md5">MD5</button>
-                            <button class="btn btn-secondary" id="btn-hash-sha256">SHA-256</button>
-                            <button class="btn btn-danger" id="btn-clear-hash"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                        <div class="pane">
-                            <div class="pane-header">
-                                Output
-                                <button class="btn-icon" id="btn-copy-hash" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                            <textarea id="hash-output" readonly placeholder="Result will appear here..."></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- JSON to TS Tool Section -->
-                <section id="json-ts-tool" class="tool-section">
-                    <header class="section-header">
-                        <h2>JSON to TypeScript Converter</h2>
-                        <div class="status-indicator" id="json-ts-status">Ready</div>
-                    </header>
-                    
-                    <div class="split-pane">
-                        <div class="pane">
-                            <div class="pane-header">Input JSON</div>
-                            <textarea id="json-ts-input" placeholder="Paste your JSON here..."></textarea>
-                        </div>
-                        <div class="pane-actions">
-                            <button class="btn btn-primary" id="btn-convert-ts">Convert to TS</button>
-                            <button class="btn btn-danger" id="btn-clear-json-ts"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                        <div class="pane">
-                            <div class="pane-header">
-                                TypeScript Interface
-                                <button class="btn-icon" id="btn-copy-json-ts" title="Copy Output"><i class="fa-regular fa-copy"></i></button>
-                            </div>
-                            <textarea id="json-ts-output" readonly placeholder="Result will appear here..."></textarea>
-                        </div>
-                    </div>
-                </section>
+            <div class="studio-controls">
+                <button id="btn-cmd-palette" class="icon-chip cmd-trigger-pill" type="button" title="Open Command Palette (Ctrl+K)">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Jump</span>
+                    <span class="kbd-cap">Ctrl+K</span>
+                </button>
+                <button id="btn-shortcuts" class="icon-chip" type="button" title="Keyboard Shortcuts (?)">
+                    <i class="fa-regular fa-keyboard"></i>
+                </button>
+                <button id="btn-sfx-toggle" class="icon-chip" type="button" title="Toggle Tactile Click Audio">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                    <span>SFX</span>
+                </button>
+                <button id="btn-theme-toggle" class="icon-chip" type="button" title="Toggle Paper Light / Studio Dark">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
             </div>
+        </div>
+    </header>
 
-            
-
-        
-        
-    
-
-
-    
-    
-
-
-  
-            
-    <!-- Rich SEO & EEAT Authority Section -->
-    <section class="seo-footer card" style="margin-top: 35px; padding: 32px 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); grid-column: 1 / -1; width: 100%;">
-        
-        <!-- Author Byline & Content Freshness -->
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 14px; margin-bottom: 24px; font-size: 0.85rem; color: #94a3b8;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-shield-halved" style="color: #38bdf8;"></i>
-                <span>Engineered & Verified by <strong>Corelume Tools Engineering Team</strong></span>
-            </div>
+    <main class="page-shell">
+        <!-- Tactile Hardware Hero Header -->
+        <section class="tool-hero reveal-1">
             <div>
-                <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
-                <time datetime="2026-10-26">Updated: October 2026</time> &bull; <span style="color: #10b981; font-weight: 600;">100% Client-Side Verified</span>
+                <h1>JSON Formatter, Validator &amp; Developer Studio</h1>
+                <p class="hero-sub">Eight precision client-side workbenches for JSON, JWT, Regex, Diffs, Cron, Epoch, Codecs, and Cryptography.</p>
+            </div>
+            <div class="hero-badges">
+                <span class="status-pill"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side</span>
+                <span class="status-pill"><i class="fa-solid fa-microchip"></i> 8 Workbenches</span>
+                <span class="status-pill"><i class="fa-solid fa-lock"></i> Zero Tracking</span>
+            </div>
+        </section>
+
+        <!-- Smart Auto-Detect Quick Input Bar -->
+        <section class="smart-bar reveal-2" aria-label="Smart Format Auto-Detector">
+            <span class="smart-bar-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <input id="smart-detect-input" class="smart-bar-input" type="text" placeholder="Smart Paste: drop any JWT, JSON, URL with query params, 5-field Cron, or Unix timestamp..." autocomplete="off" spellcheck="false">
+            <span id="smart-detect-badge" class="smart-detect-badge">Waiting for input</span>
+            <button id="btn-smart-open" class="btn-tactile btn-accent btn-sm" type="button" disabled>
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Open in Workbench
+            </button>
+            <button id="btn-smart-clear" class="btn-tactile btn-sm" type="button" title="Clear smart input">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </section>
+
+        <!-- IDE Studio Shell -->
+        <div class="ide-shell reveal-3">
+            <!-- Workbench Rail -->
+            <aside class="workbench-rail" aria-label="Developer Workbenches">
+                <div class="rail-heading">Workbenches</div>
+                <nav class="rail-nav" role="tablist">
+                    <button class="tab-btn active" type="button" data-target="json-studio" role="tab" aria-selected="true">
+                        <span class="tab-btn-left"><i class="fa-solid fa-brackets-curly"></i> JSON Studio</span>
+                        <span class="tab-kbd">1</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="jwt-debugger" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-solid fa-key"></i> JWT Debugger</span>
+                        <span class="tab-kbd">2</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="regex-lab" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-solid fa-asterisk"></i> Regex Lab</span>
+                        <span class="tab-kbd">3</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="diff-checker" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-solid fa-code-compare"></i> Diff Checker</span>
+                        <span class="tab-kbd">4</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="cron-lab" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-regular fa-clock"></i> Cron Lab</span>
+                        <span class="tab-kbd">5</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="epoch-converter" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-solid fa-stopwatch"></i> Epoch &amp; Time</span>
+                        <span class="tab-kbd">6</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="codec-studio" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-solid fa-link"></i> Base64 &amp; URL</span>
+                        <span class="tab-kbd">7</span>
+                    </button>
+                    <button class="tab-btn" type="button" data-target="crypto-id-studio" role="tab" aria-selected="false">
+                        <span class="tab-btn-left"><i class="fa-solid fa-fingerprint"></i> Hash &amp; IDs</span>
+                        <span class="tab-kbd">8</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- Workbench Stage -->
+            <div class="workbench-stage">
+
+                <!-- 1. JSON STUDIO -->
+                <section id="json-studio" class="panel tool-section active">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-brackets-curly"></i> JSON Studio</h2>
+                            <p>Format, minify, sort keys, inspect JSONPath tree, and convert to TypeScript, YAML, or CSV.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="json-stats-badge" class="status-badge">0 B</span>
+                            <span id="json-status" class="status-badge">Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <button id="btn-json-format-2" class="btn-tactile btn-accent btn-sm" type="button"><i class="fa-solid fa-indent"></i> Format (2)</button>
+                        <button id="btn-json-format-4" class="btn-tactile btn-sm" type="button">Format (4)</button>
+                        <button id="btn-json-minify" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-compress"></i> Minify</button>
+                        <button id="btn-json-sort" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-arrow-down-a-z"></i> Sort Keys</button>
+                        <button id="btn-json-sample" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-flask"></i> Sample</button>
+                        <button id="btn-json-copy" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i> Copy Output</button>
+                        <button id="btn-json-download" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-download"></i> .json</button>
+                        <button id="btn-json-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
+                    </div>
+
+                    <div class="split-grid">
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>Input JSON</span>
+                            </div>
+                            <textarea id="json-input" class="code-area" placeholder='Paste JSON here, e.g. {"service":"corelume","active":true}' spellcheck="false"></textarea>
+                        </div>
+
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <div id="json-view-tabs" class="subtab-strip">
+                                    <button class="subtab-btn active" type="button" data-json-view="text">Text</button>
+                                    <button class="subtab-btn" type="button" data-json-view="tree">Tree / JSONPath</button>
+                                    <button class="subtab-btn" type="button" data-json-view="ts">TypeScript</button>
+                                    <button class="subtab-btn" type="button" data-json-view="export">YAML / CSV</button>
+                                </div>
+                            </div>
+
+                            <div id="json-view-text">
+                                <textarea id="json-output" class="code-area" readonly placeholder="Formatted or minified output appears here..."></textarea>
+                            </div>
+
+                            <div id="json-view-tree" style="display: none;">
+                                <div class="toolbar-row" style="margin-bottom: 8px;">
+                                    <button id="btn-tree-expand" class="btn-tactile btn-sm" type="button">Expand All</button>
+                                    <button id="btn-tree-collapse" class="btn-tactile btn-sm" type="button">Collapse All</button>
+                                    <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">Click any node to copy JSONPath</span>
+                                </div>
+                                <div id="json-tree-view" class="json-tree-container">Paste valid JSON to inspect interactive tree...</div>
+                            </div>
+
+                            <div id="json-view-ts" style="display: none;">
+                                <div class="toolbar-row" style="margin-bottom: 8px;">
+                                    <input id="ts-root-name" class="field-input" type="text" value="RootObject" style="max-width: 180px; padding: 6px 10px;" aria-label="Root TypeScript interface name">
+                                    <button id="btn-json-to-ts" class="btn-tactile btn-accent btn-sm" type="button">Generate TS</button>
+                                </div>
+                                <textarea id="json-ts-output" class="code-area" readonly placeholder="TypeScript interfaces appear here..."></textarea>
+                            </div>
+
+                            <div id="json-view-export" style="display: none;">
+                                <div class="toolbar-row" style="margin-bottom: 8px;">
+                                    <button id="btn-json-yaml" class="btn-tactile btn-accent btn-sm" type="button">Convert to YAML</button>
+                                    <button id="btn-json-csv" class="btn-tactile btn-sm" type="button">Convert to CSV</button>
+                                </div>
+                                <textarea id="json-export-output" class="code-area" readonly placeholder="YAML or CSV output appears here..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. JWT DEBUGGER -->
+                <section id="jwt-debugger" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-key"></i> JWT Debugger</h2>
+                            <p>Decode Header, Payload, and Signature locally with live expiration tracking &amp; HMAC verification.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="jwt-exp-badge" class="status-badge">No Token</span>
+                            <span id="jwt-status" class="status-badge">Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <button id="btn-jwt-sample" class="btn-tactile btn-accent btn-sm" type="button"><i class="fa-solid fa-flask"></i> Load Sample JWT</button>
+                        <button id="btn-jwt-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
+                        <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+                            <span id="jwt-alg-badge" class="status-badge">ALG: —</span>
+                        </div>
+                    </div>
+
+                    <div class="pane-box">
+                        <label class="field-label" for="jwt-input">Encoded JWT Token</label>
+                        <textarea id="jwt-input" class="code-area" style="min-height: 96px;" placeholder="Paste header.payload.signature JWT here..." spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="jwt-grid">
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>Header (JOSE)</span>
+                                <button id="btn-copy-jwt-header" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                            <pre id="jwt-header-view" class="jwt-code-panel">{}</pre>
+                        </div>
+
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>Payload (Claims)</span>
+                                <button id="btn-copy-jwt-payload" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                            <pre id="jwt-payload-view" class="jwt-code-panel">{}</pre>
+                        </div>
+
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>Signature &amp; Verify</span>
+                                <button id="btn-copy-jwt-sig" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i></button>
+                            </div>
+                            <div id="jwt-signature-view" class="jwt-code-panel" style="min-height: 76px; max-height: 110px;">—</div>
+                            <label class="field-label" for="jwt-secret" style="margin-top: 6px;">HMAC Secret (HS256 / HS384 / HS512)</label>
+                            <input id="jwt-secret" class="field-input" type="text" placeholder="Optional secret to verify signature..." autocomplete="off">
+                            <span id="jwt-sig-status" class="status-badge">Enter secret to verify</span>
+                        </div>
+                    </div>
+
+                    <div class="pane-box">
+                        <div class="pane-head"><span>Timestamp &amp; Registered Claims Inspector</span></div>
+                        <div class="spec-table-wrap" style="margin-bottom: 0;">
+                            <table class="jwt-claims-table">
+                                <thead>
+                                    <tr>
+                                        <th>Claim</th>
+                                        <th>Raw Value</th>
+                                        <th>Human-Readable Interpretation</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jwt-claims-tbody">
+                                    <tr><td colspan="3" style="color: var(--ink-subtle);">Paste a JWT to inspect registered claims (iat, exp, nbf, iss, sub).</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. INTERACTIVE REGEX LAB -->
+                <section id="regex-lab" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-asterisk"></i> Interactive Regex Lab</h2>
+                            <p>Test JavaScript regular expressions with live match highlighting, capture groups, and replace preview.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="regex-status" class="status-badge">0 Matches</span>
+                        </div>
+                    </div>
+
+                    <div class="regex-bar">
+                        <div class="regex-pattern-wrap">
+                            <span class="regex-slash">/</span>
+                            <input id="regex-pattern" class="regex-pattern-input" type="text" value="([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})" placeholder="Enter regex pattern..." spellcheck="false">
+                            <span class="regex-slash">/</span>
+                        </div>
+                        <div class="flag-group" role="group" aria-label="Regex flags">
+                            <button id="flag-g" class="flag-btn active" type="button" data-flag="g" title="Global">g</button>
+                            <button id="flag-i" class="flag-btn" type="button" data-flag="i" title="Case Insensitive">i</button>
+                            <button id="flag-m" class="flag-btn" type="button" data-flag="m" title="Multiline">m</button>
+                            <button id="flag-s" class="flag-btn" type="button" data-flag="s" title="DotAll">s</button>
+                        </div>
+                        <button id="btn-regex-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">Presets:</span>
+                        <button class="btn-tactile btn-sm" type="button" data-rx-preset="email">Email</button>
+                        <button class="btn-tactile btn-sm" type="button" data-rx-preset="url">URL</button>
+                        <button class="btn-tactile btn-sm" type="button" data-rx-preset="ipv4">IPv4</button>
+                        <button class="btn-tactile btn-sm" type="button" data-rx-preset="isodate">ISO Date</button>
+                        <button class="btn-tactile btn-sm" type="button" data-rx-preset="semver">SemVer</button>
+                        <button class="btn-tactile btn-sm" type="button" data-rx-preset="hex">Hex Color</button>
+                    </div>
+
+                    <div class="split-grid">
+                        <div class="pane-box">
+                            <label class="field-label" for="regex-test-input">Test String</label>
+                            <textarea id="regex-test-input" class="code-area" style="min-height: 180px;" spellcheck="false">Reach engineering at dev@corelumetech.in or support@example.org for builds.</textarea>
+                        </div>
+                        <div class="pane-box">
+                            <div class="pane-head"><span>Highlighted Match Preview</span></div>
+                            <div id="regex-highlight-preview" class="regex-preview-box"></div>
+                        </div>
+                    </div>
+
+                    <div class="split-grid">
+                        <div class="pane-box">
+                            <div class="pane-head"><span>Live Replace</span></div>
+                            <input id="regex-replace-input" class="field-input" type="text" value="[$1 at $2]" placeholder="Replacement string (supports $1, $2, $&amp;)..." spellcheck="false">
+                            <div class="pane-head" style="margin-top: 4px;">
+                                <span>Replaced Result</span>
+                                <button id="btn-copy-regex-replace" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                            <textarea id="regex-replace-output" class="code-area" style="min-height: 110px;" readonly></textarea>
+                        </div>
+
+                        <div class="pane-box">
+                            <div class="pane-head"><span>Match &amp; Capture Groups Table</span></div>
+                            <div class="spec-table-wrap" style="margin-bottom: 0; max-height: 215px; overflow-y: auto;">
+                                <table class="jwt-claims-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Match</th>
+                                            <th>Index</th>
+                                            <th>Capture Groups</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="regex-matches-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. VISUAL TEXT / JSON DIFF CHECKER -->
+                <section id="diff-checker" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-code-compare"></i> Visual Text &amp; JSON Diff Checker</h2>
+                            <p>Pure-JS Longest Common Subsequence line diff with Side-by-Side, Unified, and JSON pre-format modes.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="diff-added-count" class="status-badge success">+0 added</span>
+                            <span id="diff-removed-count" class="status-badge error">-0 removed</span>
+                            <span id="diff-unchanged-count" class="status-badge">0 unchanged</span>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <button id="btn-diff-format-json" class="btn-tactile btn-accent btn-sm" type="button"><i class="fa-solid fa-wand-magic"></i> Format Both JSONs Before Diff</button>
+                        <button id="btn-diff-swap" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-right-left"></i> Swap</button>
+                        <button id="btn-diff-sample" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-flask"></i> Sample</button>
+                        <button id="btn-diff-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
+                        <div class="subtab-strip" style="margin-left: auto;">
+                            <button id="btn-diff-side" class="subtab-btn active" type="button">Side-by-Side</button>
+                            <button id="btn-diff-unified" class="subtab-btn" type="button">Unified</button>
+                        </div>
+                    </div>
+
+                    <div class="split-grid">
+                        <div class="pane-box">
+                            <label class="field-label" for="diff-left">Original (A)</label>
+                            <textarea id="diff-left" class="code-area" style="min-height: 170px;" placeholder="Paste original text or JSON..." spellcheck="false"></textarea>
+                        </div>
+                        <div class="pane-box">
+                            <label class="field-label" for="diff-right">Modified (B)</label>
+                            <textarea id="diff-right" class="code-area" style="min-height: 170px;" placeholder="Paste modified text or JSON..." spellcheck="false"></textarea>
+                        </div>
+                    </div>
+
+                    <div id="diff-output" class="diff-output-box"></div>
+                </section>
+
+                <!-- 5. CRON EXPRESSION LAB -->
+                <section id="cron-lab" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-regular fa-clock"></i> Cron Expression Lab</h2>
+                            <p>Parse 5-field cron schedules into plain English and compute the next 5 exact run timestamps.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="cron-status" class="status-badge success">Valid Cron</span>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <input id="cron-input" class="field-input mono" type="text" value="*/15 9-17 * * 1-5" style="max-width: 280px; font-size: 1rem; font-weight: 700;" aria-label="5-field Cron expression" spellcheck="false">
+                        <button class="btn-tactile btn-sm" type="button" data-cron="*/5 * * * *">Every 5 min</button>
+                        <button class="btn-tactile btn-sm" type="button" data-cron="0 * * * *">Hourly</button>
+                        <button class="btn-tactile btn-sm" type="button" data-cron="0 9 * * 1-5">Weekdays 9 AM</button>
+                        <button class="btn-tactile btn-sm" type="button" data-cron="0 0 1 * *">Monthly 1st</button>
+                        <button class="btn-tactile btn-sm" type="button" data-cron="*/15 9-17 * * 1-5">Business 15m</button>
+                        <button id="btn-cron-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+
+                    <div id="cron-human" class="cron-human-banner">Every 15 minutes, between 09:00 and 17:59, Monday through Friday</div>
+
+                    <div class="cron-fields-grid">
+                        <div class="cron-field-chip"><div id="cron-f-min" class="cron-field-val">*/15</div><div class="cron-field-lbl">Minute (0–59)</div></div>
+                        <div class="cron-field-chip"><div id="cron-f-hour" class="cron-field-val">9-17</div><div class="cron-field-lbl">Hour (0–23)</div></div>
+                        <div class="cron-field-chip"><div id="cron-f-dom" class="cron-field-val">*</div><div class="cron-field-lbl">Day (1–31)</div></div>
+                        <div class="cron-field-chip"><div id="cron-f-mon" class="cron-field-val">*</div><div class="cron-field-lbl">Month (1–12)</div></div>
+                        <div class="cron-field-chip"><div id="cron-f-dow" class="cron-field-val">1-5</div><div class="cron-field-lbl">Weekday (0–6)</div></div>
+                    </div>
+
+                    <div class="pane-box">
+                        <div class="pane-head"><span>Next 5 Scheduled Runs (Local Time &amp; ISO 8601)</span></div>
+                        <ul id="cron-next-runs" class="next-runs-list"></ul>
+                    </div>
+                </section>
+
+                <!-- 6. EPOCH & TIMESTAMP CONVERTER -->
+                <section id="epoch-converter" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-stopwatch"></i> Epoch &amp; Timestamp Converter</h2>
+                            <p>Live ticking Unix clock with bidirectional Epoch, ISO 8601, UTC, Local, and Relative time conversion.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <button id="btn-epoch-pause" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-pause"></i> Pause Clock</button>
+                            <span id="epoch-status" class="status-badge success">Live</span>
+                        </div>
+                    </div>
+
+                    <div class="epoch-clock-grid">
+                        <div class="epoch-clock-tile">
+                            <div>
+                                <div class="field-label" style="margin-bottom: 2px;">Current Unix Seconds</div>
+                                <div id="live-epoch-sec" class="epoch-clock-val">0</div>
+                            </div>
+                            <button id="btn-copy-epoch-sec" class="btn-tactile btn-sm" type="button" title="Copy seconds"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <div class="epoch-clock-tile">
+                            <div>
+                                <div class="field-label" style="margin-bottom: 2px;">Current Unix Milliseconds</div>
+                                <div id="live-epoch-ms" class="epoch-clock-val">0</div>
+                            </div>
+                            <button id="btn-copy-epoch-ms" class="btn-tactile btn-sm" type="button" title="Copy milliseconds"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="split-grid">
+                        <div class="pane-box">
+                            <label class="field-label" for="epoch-input">Timestamp or ISO 8601 Input</label>
+                            <div class="toolbar-row">
+                                <input id="epoch-input" class="field-input" type="text" placeholder="e.g. 1765448687 or 2026-12-11T10:24:47Z" style="flex: 1;">
+                                <select id="epoch-unit-select" class="field-select" style="width: 145px;" aria-label="Timestamp unit">
+                                    <option value="auto">Auto (s / ms)</option>
+                                    <option value="s">Seconds</option>
+                                    <option value="ms">Milliseconds</option>
+                                </select>
+                                <button id="btn-epoch-now" class="btn-tactile btn-accent btn-sm" type="button">Now</button>
+                            </div>
+                        </div>
+
+                        <div class="pane-box">
+                            <label class="field-label" for="epoch-date-input">Human Date / Time → Epoch</label>
+                            <div class="toolbar-row">
+                                <input id="epoch-date-input" class="field-input" type="date" style="flex: 1;">
+                                <input id="epoch-time-input" class="field-input" type="time" step="1" style="flex: 1;">
+                                <select id="epoch-tz-mode" class="field-select" style="width: 110px;" aria-label="Timezone mode">
+                                    <option value="local">Local</option>
+                                    <option value="utc">UTC</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="readout-grid">
+                        <div class="readout-card">
+                            <div><small>Unix Seconds</small><span id="out-epoch-sec" class="readout-val">—</span></div>
+                            <button class="btn-tactile btn-sm" type="button" data-copy-target="out-epoch-sec"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <div class="readout-card">
+                            <div><small>Unix Milliseconds</small><span id="out-epoch-ms" class="readout-val">—</span></div>
+                            <button class="btn-tactile btn-sm" type="button" data-copy-target="out-epoch-ms"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <div class="readout-card">
+                            <div><small>ISO 8601</small><span id="out-epoch-iso" class="readout-val">—</span></div>
+                            <button class="btn-tactile btn-sm" type="button" data-copy-target="out-epoch-iso"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <div class="readout-card">
+                            <div><small>UTC String</small><span id="out-epoch-utc" class="readout-val">—</span></div>
+                            <button class="btn-tactile btn-sm" type="button" data-copy-target="out-epoch-utc"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <div class="readout-card">
+                            <div><small>Local Time</small><span id="out-epoch-local" class="readout-val">—</span></div>
+                            <button class="btn-tactile btn-sm" type="button" data-copy-target="out-epoch-local"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                        <div class="readout-card">
+                            <div><small>Relative Time</small><span id="out-epoch-relative" class="readout-val">—</span></div>
+                            <button class="btn-tactile btn-sm" type="button" data-copy-target="out-epoch-relative"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. BASE64 & URL CODEC -->
+                <section id="codec-studio" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-link"></i> Base64 &amp; URL Codec</h2>
+                            <p>UTF-8 safe Base64 encode/decode, File-to-Data-URI converter, and live URL Query Parameter Inspector.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="codec-status" class="status-badge">Ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Base64 Reactive -->
+                    <div class="toolbar-row">
+                        <button id="btn-b64-encode" class="btn-tactile btn-accent btn-sm" type="button">Encode Base64</button>
+                        <button id="btn-b64-decode" class="btn-tactile btn-sm" type="button">Decode Base64</button>
+                        <button id="btn-b64-swap" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-right-left"></i> Swap</button>
+                        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600;">
+                            <input id="b64-urlsafe" type="checkbox"> URL-Safe
+                        </label>
+                        <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600;">
+                            <input id="b64-live" type="checkbox" checked> Live Encode
+                        </label>
+                        <button id="btn-b64-copy" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <button id="btn-b64-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+
+                    <div class="split-grid">
+                        <div class="pane-box">
+                            <label class="field-label" for="b64-input">Base64 / Plain Text Input</label>
+                            <textarea id="b64-input" class="code-area" style="min-height: 150px;" placeholder="Type or paste UTF-8 text or Base64..." spellcheck="false"></textarea>
+                        </div>
+                        <div class="pane-box">
+                            <label class="field-label" for="b64-output">Base64 Output</label>
+                            <textarea id="b64-output" class="code-area" style="min-height: 150px;" readonly placeholder="Result appears here..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- File / Image to Data URI Dropzone -->
+                    <div class="pane-box">
+                        <div class="pane-head">
+                            <span>Image / File → Base64 Data URI</span>
+                            <button id="btn-copy-datauri" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i> Copy Data URI</button>
+                        </div>
+                        <div class="split-grid">
+                            <div id="b64-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop file or click to select for Base64 conversion">
+                                <input id="b64-file-input" type="file" style="display: none;">
+                                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 1.5rem; color: var(--accent); margin-bottom: 6px;"></i>
+                                <div style="font-weight: 600; font-size: 0.9rem;">Drop an image or file here, or click to browse</div>
+                                <div id="b64-file-meta" class="mono" style="font-size: 0.76rem; color: var(--ink-muted); margin-top: 4px;">Processed 100% locally in memory</div>
+                                <img id="b64-img-preview" alt="Uploaded preview" style="display: none; max-height: 90px; margin: 10px auto 0; border-radius: 8px; border: 1px solid var(--border);">
+                            </div>
+                            <textarea id="b64-datauri-output" class="code-area" style="min-height: 130px;" readonly placeholder="data:image/png;base64,..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- URL Codec & Query Param Inspector -->
+                    <div class="pane-box" style="padding-top: 8px; border-top: 1px solid var(--border);">
+                        <div class="toolbar-row">
+                            <button id="btn-url-encode" class="btn-tactile btn-accent btn-sm" type="button">Encode URL</button>
+                            <button id="btn-url-decode" class="btn-tactile btn-sm" type="button">Decode URL</button>
+                            <button id="btn-url-copy" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i> Copy</button>
+                            <button id="btn-url-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                        <div class="split-grid">
+                            <div class="pane-box">
+                                <label class="field-label" for="url-input">URL / Query String Input</label>
+                                <textarea id="url-input" class="code-area" style="min-height: 110px;" placeholder="https://api.corelumetech.in/search?q=hello%20world&page=2" spellcheck="false"></textarea>
+                            </div>
+                            <div class="pane-box">
+                                <label class="field-label" for="url-output">Encoded / Decoded URL</label>
+                                <textarea id="url-output" class="code-area" style="min-height: 110px;" readonly placeholder="Encoded or decoded URL..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>URL Query Parameter Inspector (Live Rebuild)</span>
+                                <button id="btn-add-url-param" class="btn-tactile btn-sm" type="button"><i class="fa-solid fa-plus"></i> Add Param</button>
+                            </div>
+                            <input id="url-base-input" class="field-input" type="text" placeholder="Base URL (e.g. https://api.example.com/v1/items)" style="margin-bottom: 8px;">
+                            <div id="url-params-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. CRYPTO HASH, HMAC & ID STUDIO -->
+                <section id="crypto-id-studio" class="panel tool-section">
+                    <div class="wb-header">
+                        <div class="wb-title-group">
+                            <h2><i class="fa-solid fa-fingerprint"></i> Crypto Hash, HMAC &amp; ID Studio</h2>
+                            <p>Simultaneous MD5/SHA-1/SHA-256/SHA-512, HMAC, local file checksums, and batch UUID/ULID/NanoID generation.</p>
+                        </div>
+                        <div class="wb-status-group">
+                            <span id="crypto-status" class="status-badge">Ready</span>
+                        </div>
+                    </div>
+
+                    <div class="split-grid">
+                        <!-- Hashing & File Checksum -->
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>Text &amp; HMAC Hashing</span>
+                                <div class="toolbar-row">
+                                    <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; text-transform: none;">
+                                        <input id="hash-upper" type="checkbox"> Uppercase
+                                    </label>
+                                    <button id="btn-hash-sample" class="btn-tactile btn-sm" type="button">Sample</button>
+                                    <button id="btn-hash-clear" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <textarea id="hash-input" class="code-area" style="min-height: 105px;" placeholder="Type text to compute MD5, SHA-1, SHA-256, and SHA-512 simultaneously..." spellcheck="false"></textarea>
+                            <input id="hmac-secret" class="field-input" type="text" placeholder="Optional HMAC Secret Key (leave blank for standard hashes)..." autocomplete="off">
+
+                            <div id="hash-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop local file to compute checksums" style="padding: 14px;">
+                                <input id="hash-file-input" type="file" style="display: none;">
+                                <div style="font-weight: 600; font-size: 0.85rem;"><i class="fa-solid fa-file-shield" style="color: var(--accent);"></i> Drop any local file to compute file checksums</div>
+                                <div id="hash-file-meta" class="mono" style="font-size: 0.75rem; color: var(--ink-muted); margin-top: 3px;">Uses FileReader + CryptoJS (works offline &amp; file://)</div>
+                            </div>
+
+                            <div class="hash-results-grid">
+                                <div id="hash-row-md5" class="hash-row"><span class="hash-alg">MD5</span><span id="hash-out-md5" class="hash-digest">—</span><button class="btn-tactile btn-sm" type="button" data-copy-target="hash-out-md5"><i class="fa-regular fa-copy"></i></button></div>
+                                <div id="hash-row-sha1" class="hash-row"><span class="hash-alg">SHA-1</span><span id="hash-out-sha1" class="hash-digest">—</span><button class="btn-tactile btn-sm" type="button" data-copy-target="hash-out-sha1"><i class="fa-regular fa-copy"></i></button></div>
+                                <div id="hash-row-sha256" class="hash-row"><span class="hash-alg">SHA-256</span><span id="hash-out-sha256" class="hash-digest">—</span><button class="btn-tactile btn-sm" type="button" data-copy-target="hash-out-sha256"><i class="fa-regular fa-copy"></i></button></div>
+                                <div id="hash-row-sha512" class="hash-row"><span class="hash-alg">SHA-512</span><span id="hash-out-sha512" class="hash-digest">—</span><button class="btn-tactile btn-sm" type="button" data-copy-target="hash-out-sha512"><i class="fa-regular fa-copy"></i></button></div>
+                            </div>
+
+                            <div class="toolbar-row">
+                                <input id="hash-verify-input" class="field-input" type="text" placeholder="Hash Match Verifier: paste expected checksum..." style="flex: 1;" spellcheck="false">
+                                <span id="hash-verify-badge" class="status-badge">Waiting</span>
+                            </div>
+                        </div>
+
+                        <!-- Batch ID Generator -->
+                        <div class="pane-box">
+                            <div class="pane-head">
+                                <span>Batch ID Generator</span>
+                                <span id="id-status" class="status-badge">Ready</span>
+                            </div>
+
+                            <div class="toolbar-row">
+                                <select id="id-type" class="field-select" style="width: 175px;" aria-label="ID format">
+                                    <option value="uuidv4">UUID v4 (Random)</option>
+                                    <option value="uuidv7">UUID v7 (Time-ordered)</option>
+                                    <option value="ulid">ULID (Lexicographic)</option>
+                                    <option value="nanoid">NanoID (URL-safe)</option>
+                                </select>
+                                <input id="id-count" class="field-input" type="number" min="1" max="100" value="5" style="width: 82px;" aria-label="Number of IDs">
+                                <div id="nanoid-length-wrap" style="display: none; align-items: center; gap: 6px;">
+                                    <label for="nanoid-length" class="mono" style="font-size: 0.76rem;">Len:</label>
+                                    <input id="nanoid-length" class="field-input" type="number" min="6" max="64" value="21" style="width: 70px;">
+                                </div>
+                            </div>
+
+                            <div class="toolbar-row">
+                                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600;">
+                                    <input id="id-uppercase" type="checkbox"> Uppercase
+                                </label>
+                                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600;">
+                                    <input id="id-no-hyphen" type="checkbox"> No Hyphens
+                                </label>
+                                <button id="btn-gen-ids" class="btn-tactile btn-accent btn-sm" type="button"><i class="fa-solid fa-bolt"></i> Generate</button>
+                                <button id="btn-copy-ids" class="btn-tactile btn-sm" type="button"><i class="fa-regular fa-copy"></i> Copy All</button>
+                                <button id="btn-clear-ids" class="btn-tactile btn-sm btn-danger-ghost" type="button"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+
+                            <textarea id="id-output" class="code-area" style="min-height: 280px;" readonly placeholder="Generated UUID v4, UUID v7, ULID, or NanoID batch appears here..."></textarea>
+                        </div>
+                    </div>
+                </section>
+
             </div>
         </div>
 
-        <!-- Direct Answer Definition -->
-        <h2 style="font-size: 1.6rem; color: #f8fafc; margin-bottom: 12px; font-weight: 700;">About Web Dev Tools</h2>
-        <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">Dev Tools provides free, private, 100% client-side utilities for developers to format, validate, and minify JSON, encode/decode Base64 and URLs, generate UUIDs, compute cryptographic hashes, and convert JSON to TypeScript interfaces.</p>
+        <!-- Swiss Editorial Technical Specification Sheet -->
+        <section class="spec-sheet" aria-label="Technical Specification &amp; FAQ">
+            <div class="spec-meta-bar">
+                <div>
+                    <i class="fa-solid fa-shield-halved" style="color: var(--accent);"></i>
+                    Engineered &amp; Verified by <strong>Corelume Tools Engineering Team</strong>
+                </div>
+                <div>
+                    <time datetime="2026-12-11">Updated: December 2026</time> &bull;
+                    <span style="color: var(--good); font-weight: 700;">100% Client-Side Verified</span>
+                </div>
+            </div>
 
-        <!-- Benchmark Statistics Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 28px;">
-            
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">100%</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Client-Side Privacy</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">6+</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Essential Dev Utilities</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">0 KB</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Server Data Transfers</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">RFC 4122</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Compliant UUIDs</div>
-        </div>
-  
-        </div>
+            <div class="spec-upper-grid">
+                <div>
+                    <h2>About Corelume Web Dev Tools</h2>
+                    <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem; line-height: 1.65;">
+                        Web Dev Tools is a unified, zero-telemetry developer workbench engineered to format and validate JSON, inspect JWTs, test regular expressions, diff payloads, parse cron schedules, convert epoch timestamps, encode Base64/URLs, and compute cryptographic hashes or batch IDs directly inside your browser.
+                    </p>
+                    <div class="benchmark-grid">
+                        <div class="bench-tile">
+                            <div class="bench-num">100%</div>
+                            <div class="bench-lbl">Local Browser Execution</div>
+                        </div>
+                        <div class="bench-tile">
+                            <div class="bench-num">8</div>
+                            <div class="bench-lbl">Integrated Dev Workbenches</div>
+                        </div>
+                        <div class="bench-tile">
+                            <div class="bench-num">0 KB</div>
+                            <div class="bench-lbl">Payload Data Sent to Servers</div>
+                        </div>
+                        <div class="bench-tile">
+                            <div class="bench-num">RFC 4122/9562</div>
+                            <div class="bench-lbl">UUID v4, v7, ULID &amp; NanoID</div>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- Key Takeaways Box (For AI Citations & Fast Extraction) -->
-        <div style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
-            <h3 style="color: #38bdf8; font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-bolt"></i> Key Takeaways & Quick Facts
-            </h3>
-            <ul style="list-style: none; padding: 0; margin: 0; color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">
-                
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Pretty-print, validate, and minify complex JSON documents with pinpoint error detection.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Convert JSON payloads into strongly-typed TypeScript interfaces automatically.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Encode and decode Base64 strings and URL query components without external dependencies.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Generate cryptographically random UUID v4 identifiers in batches.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Designed with strict client-side isolation to guarantee enterprise code confidentiality.</span>
-        </li>
-  
-            </ul>
-        </div>
+                <div class="takeaways-box">
+                    <h3><i class="fa-solid fa-bolt" style="color: var(--accent);"></i> Key Engineering Highlights</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Interactive JSONPath tree viewer, key sorting, live byte-savings stats, and TypeScript/YAML/CSV exports.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>JWT Debugger with live expiration countdown and client-side HMAC signature verification.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Pure-JS LCS line diffing with pre-diff JSON formatting and XSS-safe Regex highlighting.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>CryptoJS-backed MD5, SHA-1, SHA-256, SHA-512, HMAC, and local file checksums that work even over <code>file://</code>.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span><code>Ctrl+K</code> Command Palette and Smart Auto-Detect bar for instant format routing.</span></li>
+                    </ul>
+                </div>
+            </div>
 
-        <!-- Feature Specification & Comparison Table -->
-        <h3 style="font-size: 1.25rem; color: #f8fafc; margin-bottom: 14px; font-weight: 600;">How Web Dev Tools Compares</h3>
-        <div style="overflow-x: auto; margin-bottom: 32px;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; color: #cbd5e1; background: rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden;">
-                <thead>
-                    <tr style="background: rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.15);">
-                        <th style="padding: 12px 14px; color: #f8fafc;">Feature</th>
-                        <th style="padding: 12px 14px; color: #38bdf8; text-align: center;">Web Dev Tools</th>
-                        <th style="padding: 12px 14px; color: #94a3b8; text-align: center;">Standard Web Tools</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">100% Offline & Private (No Data Leaves Device)</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Logged on remote servers</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Automated JSON to TypeScript Interface Generator</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Separate paid tool</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Instant SHA-256 and MD5 Cryptographic Hashing</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Ad-heavy external tools</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Batch UUID v4 Generator</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Single generate only</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Syntax Error Detection with Live Status</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Silent failure</td>
-        </tr>
-  
-                </tbody>
-            </table>
-        </div>
+            <h3>Capability Matrix</h3>
+            <div class="spec-table-wrap">
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Workbench</th>
+                            <th>Core Capabilities</th>
+                            <th>Execution Scope</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>JSON Studio</strong></td>
+                            <td>Format (2/4), Minify + % Saved, Sort Keys, JSONPath Tree, TS Interface, YAML &amp; CSV</td>
+                            <td>100% Client-Side JS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JWT Debugger</strong></td>
+                            <td>Header/Payload decode, live <code>exp</code> countdown, claim table, HS256/384/512 verify</td>
+                            <td>100% Client-Side JS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Regex Lab &amp; Diff</strong></td>
+                            <td><code>g/i/m/s</code> flags, capture groups, live replace, LCS side-by-side &amp; unified diff</td>
+                            <td>100% Client-Side JS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cron &amp; Epoch</strong></td>
+                            <td>5-field parser, next 5 run timestamps, live ticking Unix clock, bidirectional ISO/UTC</td>
+                            <td>100% Client-Side JS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Codec &amp; Crypto/ID</strong></td>
+                            <td>UTF-8 Base64, Data URI dropzone, URL param editor, MD5/SHA/HMAC, UUID v4/v7, ULID, NanoID</td>
+                            <td>CryptoJS + Web Crypto</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <!-- Semantic FAQ Section -->
-        <h2 style="font-size: 1.45rem; color: #f8fafc; margin-bottom: 16px; font-weight: 700;">Frequently Asked Questions</h2>
-        <div>
-            
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Is it safe to paste confidential JSON payloads or API keys into Dev Tools?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes, 100% safe. Dev Tools runs completely client-side in your browser. Unlike traditional developer utility sites that send payloads to remote servers for formatting, our code never makes outbound network requests with your data.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> How does the JSON to TypeScript converter work?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Our converter recursively parses your JSON object, maps primitives (string, number, boolean) to TypeScript types, inspects array elements, and generates cleanly indented TypeScript interfaces ready to paste into your codebase.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Which cryptographic hash algorithms are supported?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Dev Tools generates cryptographic MD5 and SHA-256 hashes instantly using client-side algorithms, perfect for verifying checksums and generating hash keys.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Can I generate multiple UUIDs at once?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes. The UUID generator allows you to generate single or batch RFC 4122-compliant version 4 UUIDs instantly with a single click.</p>
-        </article>
-  
-        </div>
-    </section>
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Is it safe to paste confidential JSON payloads, JWT tokens, or API keys into Dev Tools?</summary>
+                    <p>Yes, 100% safe. Dev Tools executes completely client-side inside your browser's JavaScript runtime. Your JSON, JWTs, secrets, and files never leave your device or touch any external server.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What can JSON Studio export and inspect?</summary>
+                    <p>JSON Studio formats (2 or 4 spaces), minifies with live byte savings, sorts keys alphabetically, renders an interactive collapsible tree where clicking any node copies its JSONPath, generates strongly-typed TypeScript interfaces, and exports to YAML or CSV.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does the JWT Debugger handle expiration and secrets?</summary>
+                    <p>The JWT Debugger decodes Header and Payload claims locally, converts <code>iat</code>, <code>exp</code>, and <code>nbf</code> timestamps into human-readable dates with a live countdown badge, and supports client-side HMAC signature verification without transmitting your token.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Which hashes and ID formats are supported in Crypto &amp; ID Studio?</summary>
+                    <p>You can compute MD5, SHA-1, SHA-256, and SHA-512 hashes (plus HMAC and local file checksums) simultaneously, verify digests against expected values, and batch-generate 1 to 100 UUID v4, time-ordered UUID v7, ULID, or NanoID identifiers.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What does the Smart Auto-Detect bar do?</summary>
+                    <p>Paste any JWT, JSON payload, URL with query parameters, 5-field Cron expression, or Unix timestamp into the Smart Quick Input Bar to detect its format automatically and open it in the matching workbench in one click.</p>
+                </details>
+            </div>
+        </section>
 
-    
-    <!-- Trust, Authority & Cross-Linking Footer -->
-    <footer class="card cross-link-footer" style="text-align: center; margin-top: 40px; padding: 28px 20px; border-radius: 16px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; grid-column: 1 / -1;">
-        <div style="margin-bottom: 18px;">
-            <p style="margin: 0; font-size: 0.95rem; color: #cbd5e1;"><strong>Corelume Tools Suite:</strong> 
-                <a href="https://calculator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Calculator</a> | 
-                <a href="https://color-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Color Generator</a> | 
-                <a href="https://dev-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Dev Tools</a> | 
-                <a href="https://password-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Password Generator</a> | 
-                <a href="https://qr-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">QR Generator</a> | 
-                <a href="https://text-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Text Tools</a>
-            </p>
-        </div>
-        <div style="margin-bottom: 16px; font-size: 0.85rem; color: #94a3b8;">
-            <a href="#about" class="open-legal-modal" data-tab="about" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">About</a> &bull;
-            <a href="#privacy" class="open-legal-modal" data-tab="privacy" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Privacy Policy</a> &bull;
-            <a href="#terms" class="open-legal-modal" data-tab="terms" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Terms of Service</a> &bull;
-            <a href="#contact" class="open-legal-modal" data-tab="contact" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Contact Support</a> &bull;
-            <a href="https://dev-tools.corelumetech.in/llms.txt" target="_blank" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">llms.txt</a>
-        </div>
-        <p style="margin: 0; font-size: 0.8rem; color: #64748b;">
-            &copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private & Secure.
-        </p>
-    </footer>
+        <!-- Cross-Linking & Legal Footer -->
+        <footer class="studio-footer">
+            <div class="footer-suite-links">
+                <strong>Corelume Tools Suite:</strong>
+                <a href="https://calculator.corelumetech.in/">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/">Color Generator</a>
+                <a href="https://dev-tools.corelumetech.in/">Dev Tools</a>
+                <a href="https://password-generator.corelumetech.in/">Password Generator</a>
+                <a href="https://qr-generator.corelumetech.in/">QR Generator</a>
+                <a href="https://text-tools.corelumetech.in/">Text Tools</a>
+            </div>
+            <div class="footer-legal-links">
+                <a href="#about" class="open-legal-modal" data-tab="about">About</a> &bull;
+                <a href="#privacy" class="open-legal-modal" data-tab="privacy">Privacy Policy</a> &bull;
+                <a href="#terms" class="open-legal-modal" data-tab="terms">Terms of Service</a> &bull;
+                <a href="#contact" class="open-legal-modal" data-tab="contact">Contact Support</a> &bull;
+                <a href="https://dev-tools.corelumetech.in/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+            </div>
+            <p class="footer-copy">&copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private &amp; Secure.</p>
+        </footer>
+    </main>
 
-        </main>
+    <!-- Command Palette Modal (Ctrl+K) -->
+    <div id="cmd-palette-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="cmd-palette-title"><i class="fa-solid fa-terminal" style="color: var(--accent);"></i> Command Palette</h3>
+                <button id="cmd-palette-close" class="btn-tactile btn-sm" type="button" aria-label="Close command palette">&times;</button>
+            </div>
+            <input id="cmd-palette-input" class="field-input" type="text" placeholder="Type to jump to any workbench or quick action..." autocomplete="off">
+            <ul id="cmd-palette-list" class="cmd-list"></ul>
+        </div>
     </div>
-    
-    <!-- Toast -->
-    <div id="toast" class="toast">Action successful!</div>
+
+    <!-- Keyboard Shortcuts Modal (?) -->
+    <div id="shortcuts-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title">
+        <div class="modal-card" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="shortcuts-modal-title"><i class="fa-regular fa-keyboard" style="color: var(--accent);"></i> Keyboard Shortcuts</h3>
+                <button id="shortcuts-modal-close" class="btn-tactile btn-sm" type="button" aria-label="Close shortcuts">&times;</button>
+            </div>
+            <div class="shortcut-row"><span>Open Command Palette</span><span class="kbd-cap">Ctrl+K / Cmd+K</span></div>
+            <div class="shortcut-row"><span>Switch Workbenches 1–8</span><span class="kbd-cap">1 – 8</span></div>
+            <div class="shortcut-row"><span>Toggle Paper Light / Studio Dark</span><span class="kbd-cap">T</span></div>
+            <div class="shortcut-row"><span>Open Keyboard Shortcuts</span><span class="kbd-cap">?</span></div>
+            <div class="shortcut-row"><span>Close Active Modal</span><span class="kbd-cap">Esc</span></div>
+        </div>
+    </div>
+
+    <!-- Legal & Transparency Modal -->
+    <div id="legal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="legal-modal-title">Corelume Tech — Transparency &amp; Legal</h3>
+                <button id="legal-modal-close" class="btn-tactile btn-sm" type="button" aria-label="Close legal modal">&times;</button>
+            </div>
+            <div class="legal-tabs">
+                <button id="tab-about" class="btn-tactile btn-sm btn-accent legal-tab-btn" type="button">About Us</button>
+                <button id="tab-privacy" class="btn-tactile btn-sm legal-tab-btn" type="button">Privacy Policy</button>
+                <button id="tab-terms" class="btn-tactile btn-sm legal-tab-btn" type="button">Terms of Service</button>
+                <button id="tab-contact" class="btn-tactile btn-sm legal-tab-btn" type="button">Contact</button>
+            </div>
+            <div id="content-about" class="legal-content active">
+                <h4>About Corelume Tools</h4>
+                <p>Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
+                <p>Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities completely free and supported by non-intrusive advertising, while ensuring every calculation, conversion, and cryptographic operation executes directly inside your browser's local sandbox.</p>
+            </div>
+            <div id="content-privacy" class="legal-content">
+                <h4>Privacy Policy (100% Client-Side Guarantee)</h4>
+                <p><strong>Effective Date:</strong> December 2026</p>
+                <p><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any JSON payloads, JWT tokens, regex patterns, files, or hashes you process using our tools. All operations run strictly on your local device.</p>
+                <p><strong>2. Offline Processing:</strong> All algorithms execute within client-side JavaScript without making outbound API requests containing your input data.</p>
+                <p><strong>3. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary code, tokens, files, and calculations are never shared with or accessible to ad networks.</p>
+                <p>Questions? Contact <a href="mailto:contact@corelumetech.in" style="color: var(--accent);">contact@corelumetech.in</a>.</p>
+            </div>
+            <div id="content-terms" class="legal-content">
+                <h4>Terms of Service</h4>
+                <p><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
+                <p><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. Users should independently verify critical cryptographic or production configurations.</p>
+                <p><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
+            </div>
+            <div id="content-contact" class="legal-content">
+                <h4>Contact Corelume Support</h4>
+                <p>Have feedback, feature requests, or questions regarding our suite of online tools? Reach out anytime:</p>
+                <p><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in" style="color: var(--accent);">contact@corelumetech.in</a></p>
+                <p><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
+                <p><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-blocking Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Action successful</div>
+
     <script src="script.js"></script>
-
-<!-- Legal & Transparency Modal -->
-<div id="legal-modal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 99999; justify-content: center; align-items: center; padding: 20px;">
-    <div style="background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; width: 100%; max-width: 700px; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); position: relative; color: #f8fafc;">
-        <button id="legal-modal-close" style="position: absolute; top: 18px; right: 20px; background: rgba(255, 255, 255, 0.1); border: none; color: #f8fafc; font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
-        <div style="display: flex; gap: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 15px; margin-bottom: 20px;">
-            <button id="tab-about" class="legal-tab-btn" style="background: none; border: none; color: #38bdf8; font-weight: 600; font-size: 1rem; cursor: pointer;">About Us</button>
-            <button id="tab-privacy" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Privacy Policy</button>
-            <button id="tab-terms" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Terms of Service</button>
-            <button id="tab-contact" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Contact</button>
-        </div>
-        <div id="content-about" class="legal-content">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">About Corelume Tools</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities completely free and supported by non-intrusive advertising, while ensuring every calculation, conversion, string transformation, and password generation executes directly inside your browser's local sandbox.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Founded & engineered by Corelume Tech. Built with modern web standards, zero tracking cookies, and sub-millisecond execution speeds.</p>
-        </div>
-        <div id="content-privacy" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Privacy Policy (100% Client-Side Guarantee)</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>Effective Date:</strong> October 2026</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any inputs, text, passwords, images, QR payloads, or files you process using our tools. All operations run strictly on your local device.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. Offline Processing:</strong> All algorithms execute within client-side JavaScript Web Workers and Canvas contexts without making outbound API requests containing your data.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>3. Client-Side Privacy: We do not log, profile, or sell your input data. All processed inputs remain in volatile browser memory.
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>4. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary text, passwords, images, and calculations are never shared with or accessible to ad networks.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Questions? Contact our Data Protection Officer at <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a>.</p>
-        </div>
-        <div id="content-terms" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Terms of Service</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. While we rigorously test all algorithms (such as WCAG contrast and cryptographic generators), users should independently verify critical calculations.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
-        </div>
-        <div id="content-contact" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Contact Corelume Support</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Have feedback, feature requests, or questions regarding our suite of online tools? We'd love to hear from you!</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a></p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
-        </div>
-    </div>
-</div>
-<script>
-(function() {
-    function initLegalModal() {
-        const modal = document.getElementById('legal-modal');
-        const closeBtn = document.getElementById('legal-modal-close');
-        if (!modal || !closeBtn) return;
-        
-        const tabs = ['about', 'privacy', 'terms', 'contact'];
-        function showTab(name) {
-            tabs.forEach(t => {
-                const btn = document.getElementById('tab-' + t);
-                const content = document.getElementById('content-' + t);
-                if (btn && content) {
-                    if (t === name) {
-                        btn.style.color = '#38bdf8';
-                        content.style.display = 'block';
-                    } else {
-                        btn.style.color = '#94a3b8';
-                        content.style.display = 'none';
-                    }
-                }
-            });
-            modal.style.display = 'flex';
-        }
-
-        tabs.forEach(t => {
-            const btn = document.getElementById('tab-' + t);
-            if (btn) btn.addEventListener('click', () => showTab(t));
-        });
-
-        document.querySelectorAll('.open-legal-modal').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const tab = link.getAttribute('data-tab') || 'about';
-                showTab(tab);
-            });
-        });
-
-        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLegalModal);
-    } else {
-        initLegalModal();
-    }
-})();
-</script>
-
 </body>
 </html>

@@ -1,27 +1,30 @@
-# Dev Tools — JSON Formatter, Base64 Converter & Developer Utilities
+# Dev Tools — JSON Formatter, Validator, Base64 Converter & Developer Studio
 
-> Dev Tools provides free, private, 100% client-side utilities for developers to format, validate, and minify JSON, encode/decode Base64 and URLs, generate UUIDs, compute cryptographic hashes, and convert JSON to TypeScript interfaces.
+> Dev Tools provides free, private, 100% client-side utilities for developers across 8 precision workbenches: JSON Studio, JWT Debugger, Interactive Regex Lab, Visual Text/JSON Diff Checker, Cron Expression Lab, Epoch & Timestamp Converter, Base64 & URL Codec, and Crypto Hash, HMAC & ID Studio.
 
 Website: https://dev-tools.corelumetech.in/
 Developer & Publisher: Corelume Tech (https://corelumetech.in)
-Privacy Policy: 100% Client-Side Processing. No user data, files, or strings are collected, stored, or transmitted to any server.
+Contact: contact@corelumetech.in
+Privacy Policy: 100% Client-Side Processing. No user payloads, tokens, keys, or files are collected, stored, or transmitted to any server.
 
 ## Overview
-Dev Tools provides free, private, 100% client-side utilities for developers to format, validate, and minify JSON, encode/decode Base64 and URLs, generate UUIDs, compute cryptographic hashes, and convert JSON to TypeScript interfaces.
+Web Dev Tools (Corelume Studio // 03) is an offline-capable, browser-native developer studio designed for privacy-first engineering workflows, complete with a Ctrl+K / Cmd+K Command Palette and a Smart Auto-Detect Quick Input Bar that identifies JWTs, JSON, URLs with query parameters, 5-field Cron expressions, and Unix timestamps.
 
-## Core Features
-- JSON Formatter, Validator, and Minifier with syntax error highlighting
-- Client-side Base64 string encoder and decoder
-- URL component encoder and decoder (RFC 3986 compliant)
-- Cryptographic Hash Generator supporting MD5 and SHA-256
-- UUID v4 random identifier generator with batch generation capability
-- Automated JSON-to-TypeScript interface code generation with recursive nested typing
+## Core Workbenches
+1. **JSON Studio**: Format (2 or 4 spaces), minify with live byte-savings percentage, sort keys alphabetically, explore an interactive collapsible Tree Viewer with click-to-copy JSONPath (`$.users[0].email`), generate TypeScript interfaces (nested objects, arrays, unions), and export to YAML or CSV.
+2. **JWT Debugger**: Decode JWT Header, Payload, and Signature locally with syntax highlighting, live ticking expiration countdown (`Valid` / `Expired`), human-readable `iat`/`exp`/`nbf` claim readouts, and client-side HS256/HS384/HS512 signature verification.
+3. **Interactive Regex Lab**: Pattern and flag toggles (`g`, `i`, `m`, `s`), XSS-safe highlighted match preview, match & capture group breakdown table, live replace preview, and 1-click preset patterns (Email, URL, IPv4, ISO Date, SemVer, Hex Color).
+4. **Visual Text / JSON Diff Checker**: Pure-JS Longest Common Subsequence (LCS) line diff supporting Side-by-Side and Unified views, live `+added / -removed / unchanged` counters, and 1-click "Format Both JSONs Before Diff".
+5. **Cron Expression Lab**: Parse 5-field cron expressions into plain English, inspect individual field breakdowns, and compute the next 5 exact run timestamps with quick presets.
+6. **Epoch & Timestamp Converter**: Live ticking Unix seconds & milliseconds clock (with Pause/Resume) and bidirectional Epoch ↔ ISO 8601 ↔ UTC ↔ Local Time ↔ Relative Time conversion.
+7. **Base64 & URL Codec**: Reactive UTF-8 Base64 encode/decode with URL-safe toggle, Image/File → Base64 Data URI dropzone, and live URL Query Parameter Inspector that parses and rebuilds query strings.
+8. **Crypto Hash, HMAC & ID Studio**: Simultaneous MD5, SHA-1, SHA-256, and SHA-512 hashing, optional HMAC secret key, drag-and-drop local file checksums (via FileReader + CryptoJS), hash match verifier, and batch ID generator (1–100 UUID v4, time-ordered UUID v7, ULID, NanoID).
 
 ## Benchmarks & Technical Specifications
-- 100% Offline and private (sensitive developer keys and JSON payloads never leave your browser)
-- Zero byte limits on client-side JSON parsing and formatting
-- Sub-millisecond SHA-256 and MD5 cryptographic hashing
-- Instant single-click copy for all formatted and generated outputs
+- 100% client-side execution in volatile browser memory (zero server payload transfers)
+- Works identically on HTTPS and local `file://` via CryptoJS
+- Sub-millisecond hashing, formatting, and diff computation
+- Paper Light & Studio Dark themes with optional Web Audio API tactile click SFX
 
 ## Ecosystem Tools by Corelume Tech
 - Omni Calculator: https://calculator.corelumetech.in/
